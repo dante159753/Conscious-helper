@@ -51,17 +51,6 @@ export interface AppConfig {
   autoStart: boolean;
 }
 
-export interface SchedulerState {
-  sessionId: number;
-  mode: SessionMode;
-  committedTime: number | null;
-  startTime: number;
-  currentBodyInterval: number;
-  consecutiveVeryTired: number;
-  consecutiveIgnored: number;
-  commitmentOverdueCount: number;
-}
-
 export interface OverlayParams {
   type: ReminderType;
   sessionStartTime: number;

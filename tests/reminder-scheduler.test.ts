@@ -159,5 +159,32 @@ describe("ReminderScheduler", () => {
       vi.advanceTimersByTime(20 * 60 * 1000);
       expect(onBodyCheck).not.toHaveBeenCalled();
     });
+
+    it("go_do_things clears a pending wait_5min re-schedule timer", () => {
+      const now = Date.now();
+      const committedTime = now + 10 * 60 * 1000;
+      scheduler.startSession("has_plans", committedTime);
+
+      vi.advanceTimersByTime(10 * 60 * 1000); // commitment fires
+      scheduler.handleTimeCommitmentResponse("wait_5min"); // schedules +5min
+      scheduler.handleTimeCommitmentResponse("go_do_things"); // should cancel that timer
+
+      vi.advanceTimersByTime(5 * 60 * 1000);
+      expect(onTimeCommitment).toHaveBeenCalledTimes(1); // no extra fires
+    });
+
+    it("calling handleBodyResponse before startSession is a no-op", () => {
+      scheduler.handleBodyResponse("good");
+      vi.advanceTimersByTime(20 * 60 * 1000);
+      expect(onBodyCheck).not.toHaveBeenCalled();
+    });
+
+    it("calling stop then handleBodyResponse does not create timers", () => {
+      scheduler.startSession("no_plans", null);
+      scheduler.stop();
+      scheduler.handleBodyResponse("good");
+      vi.advanceTimersByTime(20 * 60 * 1000);
+      expect(onBodyCheck).not.toHaveBeenCalled();
+    });
   });
 });

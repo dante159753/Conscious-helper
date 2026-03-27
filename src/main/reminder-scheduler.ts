@@ -28,6 +28,7 @@ export class ReminderScheduler {
   private committedTime: number | null = null;
   private commitmentOverdueStartTime: number | null = null;
   private stopped = false;
+  private sessionActive = false;
 
   constructor(config: AppConfig, callbacks: SchedulerCallbacks) {
     this.config = config;
@@ -36,6 +37,7 @@ export class ReminderScheduler {
   }
 
   startSession(mode: SessionMode, committedTime: number | null): void {
+    this.sessionActive = true;
     this.stopped = false;
     this.mode = mode;
     this.committedTime = committedTime;
@@ -54,11 +56,12 @@ export class ReminderScheduler {
 
   stop(): void {
     this.stopped = true;
+    this.sessionActive = false;
     this.clearAllTimers();
   }
 
   handleBodyResponse(response: "good" | "tired" | "very_tired" | "ignored"): void {
-    if (this.stopped) return;
+    if (this.stopped || !this.sessionActive) return;
 
     if (response === "ignored") {
       this.consecutiveIgnored++;
@@ -90,9 +93,10 @@ export class ReminderScheduler {
   }
 
   handleTimeCommitmentResponse(response: "go_do_things" | "wait_5min"): void {
-    if (this.stopped) return;
+    if (this.stopped || !this.sessionActive) return;
 
     if (response === "go_do_things") {
+      if (this.commitTimer) { clearTimeout(this.commitTimer); this.commitTimer = null; }
       return;
     }
 
@@ -124,8 +128,10 @@ export class ReminderScheduler {
   }
 
   private scheduleTimeCommitment(): void {
+    if (this.commitTimer) { clearTimeout(this.commitTimer); this.commitTimer = null; }
     const delay = this.committedTime! - Date.now();
     if (delay <= 0) {
+      this.commitmentOverdueStartTime = Date.now();
       this.callbacks.onTimeCommitment();
       return;
     }
@@ -145,6 +151,7 @@ export class ReminderScheduler {
   }
 
   private scheduleAbsoluteLimit(): void {
+    if (this.absoluteTimer) { clearTimeout(this.absoluteTimer); this.absoluteTimer = null; }
     this.absoluteTimer = setTimeout(() => {
       if (!this.stopped) this.callbacks.onForceIntervention("absolute_limit");
     }, this.config.absoluteTimeLimit);
