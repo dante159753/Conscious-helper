@@ -1,0 +1,86 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #fff;
+}
+
+#dialog {
+  text-align: center;
+  padding: 48px;
+}
+
+h1 {
+  font-size: 22px;
+  color: #aaa;
+  margin-bottom: 24px;
+  font-weight: normal;
+}
+
+.question {
+  font-size: 24px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s;
+  font-family: inherit;
+}
+
+.btn:hover { transform: scale(1.05); }
+
+.btn-yes {
+  background: #4ecdc4;
+  color: #1a1a2e;
+}
+
+.btn-no {
+  background: #6c757d;
+  color: #fff;
+}
+
+.btn-back {
+  background: #444;
+  color: #fff;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+input[type="time"], input[type="number"] {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #2a2a3e;
+  color: #fff;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+input[type="number"] { width: 100px; }
+
+.or {
+  color: #aaa;
+}

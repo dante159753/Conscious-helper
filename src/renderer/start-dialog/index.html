@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>游戏开始</title>
+  <link rel="stylesheet" href="./start-dialog.css" />
+</head>
+<body>
+  <div id="dialog">
+    <h1 id="game-title">检测到游戏启动</h1>
+    <p class="question">后面有其他事要做吗？</p>
+
+    <div id="mode-select" class="buttons">
+      <button class="btn btn-yes" id="btn-has-plans">有，我需要在一定时间后做其他事</button>
+      <button class="btn btn-no" id="btn-no-plans">没有，今天自由安排</button>
+    </div>
+
+    <div id="time-input" style="display:none">
+      <p class="question">你打算玩到几点？</p>
+      <div class="time-row">
+        <input type="time" id="commit-time" />
+        <span class="or">或者玩</span>
+        <input type="number" id="commit-duration" min="10" max="480" placeholder="分钟" />
+        <span>分钟</span>
+      </div>
+      <div class="buttons" style="margin-top: 24px">
+        <button class="btn btn-yes" id="btn-confirm">开始</button>
+        <button class="btn btn-back" id="btn-back">返回</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./start-dialog.ts"></script>
+</body>
+</html>
