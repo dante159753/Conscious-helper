@@ -2,7 +2,7 @@
   "name": "conscious-helper",
   "version": "0.1.0",
   "description": "Gaming awareness helper - stay mindful while gaming",
-  "main": ".vite/build/main.js",
+  "main": ".vite/build/index.js",
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",

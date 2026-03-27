@@ -73,6 +73,10 @@ export class ProcessMonitor {
     return this.activeGames.has(processName.toLowerCase());
   }
 
+  clearActiveGame(processName: string): void {
+    this.activeGames.delete(processName.toLowerCase());
+  }
+
   static getRunningProcesses(): Promise<string[]> {
     return new Promise((resolve, reject) => {
       exec('tasklist /FO CSV /NH', { encoding: "utf-8" }, (err, stdout) => {

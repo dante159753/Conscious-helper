@@ -62,7 +62,3 @@ btnConfirm.addEventListener("click", () => {
   });
 });
 
-// Prevent closing window
-window.addEventListener("beforeunload", (e) => {
-  e.preventDefault();
-});

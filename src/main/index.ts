@@ -45,13 +45,17 @@ function loadRendererPage(win: BrowserWindow, pagePath: string): void {
 
 function refreshWatchList(): void {
   const games = dataStore.getGames();
-  processMonitor.setWatchList(
-    games.map((g) => ({ processName: g.processName, gameName: g.gameName }))
-  );
+  const list = games.map((g) => ({ processName: g.processName, gameName: g.gameName }));
+  console.log("[ProcessMonitor] watchList updated:", list.map((e) => e.processName));
+  processMonitor.setWatchList(list);
 }
 
 function showStartDialog(gameName: string, processName: string): void {
-  if (startDialogWindow) return;
+  console.log("[showStartDialog] game detected:", gameName, processName);
+  if (startDialogWindow && !startDialogWindow.isDestroyed()) {
+    console.log("[showStartDialog] dialog already open, skipping");
+    return;
+  }
 
   startDialogWindow = new BrowserWindow({
     width: 500,
@@ -63,18 +67,19 @@ function showStartDialog(gameName: string, processName: string): void {
   });
 
   loadRendererPage(startDialogWindow, "src/renderer/start-dialog/index.html");
+  console.log("[showStartDialog] window created, loading page");
 
   startDialogWindow.on("closed", () => {
     startDialogWindow = null;
   });
 
   const handleResult = (_event: Electron.IpcMainEvent, result: StartDialogResult) => {
-    startDialogWindow?.close();
+    startDialogWindow?.destroy();
     startSession(gameName, processName, result);
   };
 
   const handleCancel = () => {
-    startDialogWindow?.close();
+    startDialogWindow?.destroy();
     startSession(gameName, processName, { mode: "no_plans", committedTime: null });
   };
 
@@ -123,7 +128,7 @@ function startSession(gameName: string, processName: string, dialogResult: Start
         dataStore.updateReminderResponse(reminderId, mapped, responseTimeMs);
         scheduler?.handleTimeCommitmentResponse(mapped);
         if (mapped === "go_do_things") {
-          endSession("user_quit");
+          forceKillAndEnd("user_quit");
         }
       });
     },
@@ -159,24 +164,31 @@ function endSession(reason: "user_quit" | "game_exited"): void {
   }
   scheduler?.stop();
   scheduler = null;
-  currentGameProcess = null;
+  // Clear from activeGames so the next scan can re-detect it if still running
+  if (currentGameProcess) {
+    processMonitor.clearActiveGame(currentGameProcess);
+    currentGameProcess = null;
+  }
   executor.closeOverlay();
   tray.setStatus("监控中");
 }
 
-async function forceKillAndEnd(): Promise<void> {
+async function forceKillAndEnd(endReason: "forced" | "user_quit" = "forced"): Promise<void> {
   if (currentGameProcess) {
     try {
       await processMonitor.killProcess(currentGameProcess);
     } catch { /* game may have already exited */ }
   }
   if (currentSessionId) {
-    dataStore.endSession(currentSessionId, "forced");
+    dataStore.endSession(currentSessionId, endReason);
     currentSessionId = null;
   }
   scheduler?.stop();
   scheduler = null;
-  currentGameProcess = null;
+  if (currentGameProcess) {
+    processMonitor.clearActiveGame(currentGameProcess);
+    currentGameProcess = null;
+  }
   executor.closeOverlay();
   tray.setStatus("监控中");
 }
@@ -221,10 +233,12 @@ app.whenReady().then(() => {
 
   processMonitor = new ProcessMonitor({
     onGameStarted: (entry: WatchEntry) => {
+      console.log("[onGameStarted]", entry.processName, "isPaused:", isPaused, "sessionActive:", currentSessionId !== null);
       if (isPaused || currentSessionId !== null) return;
       showStartDialog(entry.gameName, entry.processName);
     },
     onGameStopped: (entry: WatchEntry) => {
+      console.log("[onGameStopped]", entry.processName);
       if (currentGameProcess?.toLowerCase() === entry.processName.toLowerCase()) {
         endSession("game_exited");
       }
