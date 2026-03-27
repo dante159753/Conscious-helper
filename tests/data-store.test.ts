@@ -14,7 +14,10 @@ describe("DataStore", () => {
 
   afterEach(() => {
     store.close();
-    if (fs.existsSync(TEST_DB)) fs.unlinkSync(TEST_DB);
+    for (const suffix of ["", "-wal", "-shm"]) {
+      const f = TEST_DB + suffix;
+      if (fs.existsSync(f)) fs.unlinkSync(f);
+    }
   });
 
   describe("game_config", () => {

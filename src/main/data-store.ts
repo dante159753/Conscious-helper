@@ -26,7 +26,10 @@ export class DataStore {
 
   constructor(dbPath: string) {
     this.db = new Database(dbPath);
-    this.db.pragma("journal_mode = WAL");
+    const journalMode = this.db.pragma("journal_mode = WAL", { simple: true });
+    if (journalMode !== "wal") {
+      console.warn(`DataStore: expected WAL journal mode, got "${journalMode}"`);
+    }
     this.migrate();
   }
 
@@ -58,6 +61,8 @@ export class DataStore {
         response_time_ms INTEGER,
         FOREIGN KEY (session_id) REFERENCES game_sessions(id)
       );
+
+      CREATE INDEX IF NOT EXISTS idx_reminders_session_id ON reminders(session_id);
     `);
   }
 
@@ -82,6 +87,12 @@ export class DataStore {
 
   // --- Sessions ---
 
+  /**
+   * Starts a new game session.
+   * @param committedTime - Absolute epoch timestamp (ms) of when the user plans to stop.
+   *   Must be an absolute future timestamp, NOT a duration.
+   *   Pass null if the user has no specific stop time planned.
+   */
   startSession(gameName: string, mode: SessionMode, committedTime: number | null): number {
     const result = this.db
       .prepare("INSERT INTO game_sessions (game_name, start_time, mode, committed_time) VALUES (?, ?, ?, ?)")
@@ -95,12 +106,12 @@ export class DataStore {
       .run(Date.now(), endReason, id);
   }
 
-  getSession(id: number): GameSession {
+  getSession(id: number): GameSession | undefined {
     return this.db
       .prepare(
         "SELECT id, game_name as gameName, start_time as startTime, end_time as endTime, mode, committed_time as committedTime, end_reason as endReason FROM game_sessions WHERE id = ?"
       )
-      .get(id) as GameSession;
+      .get(id) as GameSession | undefined;
   }
 
   getSessionsInRange(from: number, to: number): GameSession[] {
