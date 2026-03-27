@@ -42,4 +42,13 @@ describe("ConfigStore", () => {
     expect(all.soundEffect).toBe("wind-chime");
     expect(all.bodyCheckBaseInterval).toBe(20 * 60 * 1000); // unchanged
   });
+
+  it("falls back to defaults when config file is corrupted", () => {
+    // Write invalid JSON to the config path
+    fs.writeFileSync(TEST_CONFIG, "{ invalid json !!!", "utf-8");
+
+    const config2 = new ConfigStore(TEST_CONFIG);
+    // Should silently fall back to defaults
+    expect(config2.get("bodyCheckBaseInterval")).toBe(20 * 60 * 1000);
+  });
 });

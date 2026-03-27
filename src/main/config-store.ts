@@ -19,7 +19,8 @@ export class ConfigStore {
         const raw = JSON.parse(fs.readFileSync(this.configPath, "utf-8"));
         this.data = { ...DEFAULT_CONFIG, ...raw };
       }
-    } catch {
+    } catch (err) {
+      console.error("ConfigStore: failed to load config, using defaults:", err);
       this.data = { ...DEFAULT_CONFIG };
     }
   }
