@@ -3,9 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <title>Conscious Helper</title>
+  <link rel="stylesheet" href="./overlay.css" />
 </head>
 <body>
-  <div id="root">Loading...</div>
+  <div id="overlay">
+    <div id="card">
+      <!-- Body check card -->
+      <div id="body-check" class="card-content" style="display:none">
+        <p class="duration" id="duration-text"></p>
+        <p class="prompt">现在身体感觉怎么样？</p>
+        <div class="buttons">
+          <button class="btn btn-good" data-response="good">很好，继续</button>
+          <button class="btn btn-tired" data-response="tired">有点累</button>
+          <button class="btn btn-very-tired" data-response="very_tired">很累，该休息了</button>
+        </div>
+      </div>
+
+      <!-- Time commitment card -->
+      <div id="time-commit" class="card-content" style="display:none">
+        <p class="duration" id="commit-text"></p>
+        <p class="prompt" id="commit-time-text"></p>
+        <div class="buttons">
+          <button class="btn btn-good" data-response="go_do_things">我去做事了</button>
+          <button class="btn btn-tired" data-response="wait_5min">再等5分钟</button>
+        </div>
+      </div>
+
+      <!-- Force warning card -->
+      <div id="force-warn" class="card-content" style="display:none">
+        <p class="warning">⚠ 即将在 <span id="countdown">60</span> 秒后关闭游戏</p>
+        <div class="buttons">
+          <button class="btn btn-good" data-response="stop_now">我现在就停</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="sound" loop></audio>
   <script type="module" src="./overlay.ts"></script>
 </body>
 </html>

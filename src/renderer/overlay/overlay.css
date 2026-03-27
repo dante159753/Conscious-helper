@@ -1,1 +1,74 @@
-/* placeholder */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+#card {
+  background: rgba(30, 30, 40, 0.95);
+  border-radius: 20px;
+  padding: 48px 64px;
+  max-width: 520px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.duration {
+  font-size: 18px;
+  color: #aaa;
+  margin-bottom: 16px;
+}
+
+.prompt {
+  font-size: 24px;
+  margin-bottom: 32px;
+  line-height: 1.4;
+}
+
+.warning {
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: #ff6b6b;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  font-family: inherit;
+}
+
+.btn:hover { transform: scale(1.05); }
+.btn:active { transform: scale(0.97); }
+
+.btn-good {
+  background: #4ecdc4;
+  color: #1a1a2e;
+}
+
+.btn-tired {
+  background: #f9c74f;
+  color: #1a1a2e;
+}
+
+.btn-very-tired {
+  background: #ff6b6b;
+  color: #fff;
+}
