@@ -1,4 +1,4 @@
-import { exec } from "child_process";
+import { exec, execFile } from "child_process";
 
 export interface WatchEntry {
   processName: string;
@@ -15,6 +15,7 @@ export class ProcessMonitor {
   private activeGames = new Set<string>(); // lowercase process names currently running
   private callbacks: ProcessMonitorCallbacks;
   private timer: ReturnType<typeof setInterval> | null = null;
+  private scanning = false;
 
   constructor(callbacks: ProcessMonitorCallbacks) {
     this.callbacks = callbacks;
@@ -43,8 +44,16 @@ export class ProcessMonitor {
   }
 
   async scan(): Promise<void> {
-    const processes = await ProcessMonitor.getRunningProcesses();
-    this.handleScanResult(processes);
+    if (this.scanning) return;
+    this.scanning = true;
+    try {
+      const processes = await ProcessMonitor.getRunningProcesses();
+      this.handleScanResult(processes);
+    } catch (err) {
+      console.error("ProcessMonitor: scan failed:", err);
+    } finally {
+      this.scanning = false;
+    }
   }
 
   start(intervalMs: number): void {
@@ -82,7 +91,7 @@ export class ProcessMonitor {
 
   killProcess(processName: string): Promise<void> {
     return new Promise((resolve, reject) => {
-      exec(`taskkill /F /IM "${processName}"`, (err) => {
+      execFile("taskkill", ["/F", "/IM", processName], (err) => {
         if (err) return reject(err);
         resolve();
       });
