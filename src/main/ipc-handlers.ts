@@ -5,13 +5,24 @@ import type { ConfigStore } from "./config-store";
 import { ProcessMonitor } from "./process-monitor";
 import { parseLnk, parseExePath } from "./lnk-parser";
 
-export function registerIpcHandlers(dataStore: DataStore, configStore: ConfigStore): void {
+export function registerIpcHandlers(
+  dataStore: DataStore,
+  configStore: ConfigStore,
+  onGameListChanged: () => void,
+): void {
   // Game config
   ipcMain.handle(IPC.GET_GAMES, () => dataStore.getGames());
-  ipcMain.handle(IPC.ADD_GAME, (_e, name: string, process: string, exePath: string | null) =>
-    dataStore.addGame(name, process, exePath)
-  );
-  ipcMain.handle(IPC.REMOVE_GAME, (_e, id: number) => dataStore.removeGame(id));
+  ipcMain.handle(IPC.ADD_GAME, (_e, name: string, process: string, exePath: string | null) => {
+    const id = dataStore.addGame(name, process, exePath);
+    console.log("[IPC] addGame:", name, process, "→ id", id);
+    onGameListChanged();
+    return id;
+  });
+  ipcMain.handle(IPC.REMOVE_GAME, (_e, id: number) => {
+    dataStore.removeGame(id);
+    console.log("[IPC] removeGame:", id);
+    onGameListChanged();
+  });
 
   // App config
   ipcMain.handle(IPC.GET_CONFIG, () => configStore.getAll());

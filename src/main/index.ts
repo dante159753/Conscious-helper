@@ -165,6 +165,7 @@ function endSession(reason: "user_quit" | "game_exited"): void {
   scheduler?.stop();
   scheduler = null;
   // Clear from activeGames so the next scan can re-detect it if still running
+  // clearActiveGame so next scan can re-detect if game still running after voluntary quit
   if (currentGameProcess) {
     processMonitor.clearActiveGame(currentGameProcess);
     currentGameProcess = null;
@@ -177,7 +178,10 @@ async function forceKillAndEnd(endReason: "forced" | "user_quit" = "forced"): Pr
   if (currentGameProcess) {
     try {
       await processMonitor.killProcess(currentGameProcess);
-    } catch { /* game may have already exited */ }
+      console.log("[forceKillAndEnd] killed:", currentGameProcess);
+    } catch (err) {
+      console.warn("[forceKillAndEnd] kill failed (process may be protected or already exited):", err);
+    }
   }
   if (currentSessionId) {
     dataStore.endSession(currentSessionId, endReason);
@@ -185,10 +189,9 @@ async function forceKillAndEnd(endReason: "forced" | "user_quit" = "forced"): Pr
   }
   scheduler?.stop();
   scheduler = null;
-  if (currentGameProcess) {
-    processMonitor.clearActiveGame(currentGameProcess);
-    currentGameProcess = null;
-  }
+  // Do NOT clearActiveGame — process was killed, let the scan detect its disappearance naturally.
+  // Clearing now would cause a false re-detection before the process vanishes from tasklist.
+  currentGameProcess = null;
   executor.closeOverlay();
   tray.setStatus("监控中");
 }
@@ -227,7 +230,7 @@ function openDashboard(): void {
 app.whenReady().then(() => {
   app.setLoginItemSettings({ openAtLogin: configStore.get("autoStart") });
 
-  registerIpcHandlers(dataStore, configStore);
+  registerIpcHandlers(dataStore, configStore, refreshWatchList);
 
   executor = new ReminderExecutor();
 
