@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>统计 - Conscious Helper</title>
+  <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>游戏统计</h1>
+
+    <div class="date-nav">
+      <button id="btn-prev">&lt;</button>
+      <select id="range-select">
+        <option value="day">日</option>
+        <option value="week" selected>周</option>
+        <option value="month">月</option>
+      </select>
+      <span id="range-label"></span>
+      <button id="btn-next">&gt;</button>
+    </div>
+
+    <div class="stats-cards">
+      <div class="stat-card">
+        <div class="stat-value" id="total-sessions">0</div>
+        <div class="stat-label">总次数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="avg-duration">0</div>
+        <div class="stat-label">平均时长</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="voluntary-rate">0%</div>
+        <div class="stat-label">主动停止率</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="commitment-rate">0%</div>
+        <div class="stat-label">承诺遵守率</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-container">
+        <h3>每日游戏时长</h3>
+        <canvas id="chart-daily"></canvas>
+      </div>
+      <div class="chart-container">
+        <h3>身体状态分布</h3>
+        <canvas id="chart-body"></canvas>
+      </div>
+    </div>
+
+    <div id="session-list">
+      <h3>游戏记录</h3>
+      <div id="sessions"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script type="module" src="./dashboard.ts"></script>
+</body>
+</html>
