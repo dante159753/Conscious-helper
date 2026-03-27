@@ -3,3 +3,5 @@ dist/
 .vite/
 out/
 *.js.map
+tests/*.db
+tests/test-config.json

@@ -65,7 +65,7 @@ export interface SchedulerState {
 export interface OverlayParams {
   type: ReminderType;
   sessionStartTime: number;
-  committedTime?: number;
+  committedTime: number | null;
   soundEffect: string;
 }
 
