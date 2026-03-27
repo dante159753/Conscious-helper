@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>设置 - Conscious Helper</title>
+  <link rel="stylesheet" href="./settings.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>设置</h1>
+
+    <section id="game-list-section">
+      <h2>游戏列表</h2>
+      <div id="drop-zone">
+        拖拽游戏快捷方式或 .exe 文件到这里添加
+      </div>
+      <div id="game-list"></div>
+      <div class="add-row">
+        <button id="btn-from-running">从运行中的进程选择</button>
+        <button id="btn-manual-add">手动添加</button>
+      </div>
+
+      <!-- Running process picker (hidden by default) -->
+      <div id="process-picker" style="display:none">
+        <h3>选择游戏进程</h3>
+        <div id="process-list"></div>
+        <button id="btn-close-picker" class="btn-secondary">关闭</button>
+      </div>
+
+      <!-- Manual add form (hidden by default) -->
+      <div id="manual-form" style="display:none">
+        <input type="text" id="manual-name" placeholder="游戏名称" />
+        <input type="text" id="manual-process" placeholder="进程名 (如 game.exe)" />
+        <button id="btn-manual-confirm">添加</button>
+        <button id="btn-manual-cancel" class="btn-secondary">取消</button>
+      </div>
+    </section>
+
+    <section id="config-section">
+      <h2>提醒参数</h2>
+      <div class="config-grid">
+        <label>身体觉察基础间隔 (分钟)</label>
+        <input type="number" data-key="bodyCheckBaseInterval" data-unit="60000" />
+
+        <label>"有点累"时间隔 (分钟)</label>
+        <input type="number" data-key="bodyCheckTiredInterval" data-unit="60000" />
+
+        <label>"很累"时间隔 (分钟)</label>
+        <input type="number" data-key="bodyCheckVeryTiredInterval" data-unit="60000" />
+
+        <label>连续"很累"强制退出阈值 (次)</label>
+        <input type="number" data-key="consecutiveVeryTiredThreshold" data-unit="1" />
+
+        <label>连续忽略强制退出阈值 (次)</label>
+        <input type="number" data-key="consecutiveIgnoreThreshold" data-unit="1" />
+
+        <label>绝对游戏时长上限 (小时)</label>
+        <input type="number" data-key="absoluteTimeLimit" data-unit="3600000" />
+
+        <label>承诺超时提醒间隔 (分钟)</label>
+        <input type="number" data-key="commitmentOverdueInterval" data-unit="60000" />
+
+        <label>承诺超时强制关闭 (分钟)</label>
+        <input type="number" data-key="commitmentForceAfter" data-unit="60000" />
+
+        <label>强制关闭前倒计时 (秒)</label>
+        <input type="number" data-key="forceCountdown" data-unit="1000" />
+
+        <label>觉察音效</label>
+        <select data-key="soundEffect">
+          <option value="singing-bowl">颂钵</option>
+          <option value="wind-chime">风铃</option>
+        </select>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./settings.ts"></script>
+</body>
+</html>

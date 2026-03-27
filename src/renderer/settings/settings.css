@@ -1,0 +1,131 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a1a2e;
+  color: #fff;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  padding: 32px;
+}
+
+h1 { font-size: 24px; margin-bottom: 24px; }
+h2 { font-size: 18px; margin-bottom: 16px; color: #4ecdc4; }
+
+section { margin-bottom: 32px; }
+
+#drop-zone {
+  border: 2px dashed #555;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  color: #888;
+  margin-bottom: 16px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+#drop-zone.dragover {
+  border-color: #4ecdc4;
+  background: rgba(78, 205, 196, 0.1);
+}
+
+#game-list {
+  margin-bottom: 16px;
+}
+
+.game-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #2a2a3e;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.game-item .name { font-weight: bold; }
+.game-item .process { color: #888; font-size: 14px; }
+
+.game-item button {
+  background: #ff6b6b;
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.add-row button, #btn-manual-confirm, #btn-close-picker {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4ecdc4;
+  color: #1a1a2e;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.btn-secondary {
+  background: #444 !important;
+  color: #fff !important;
+}
+
+#manual-form, #process-picker {
+  background: #2a2a3e;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+#manual-form input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #1a1a2e;
+  color: #fff;
+  font-family: inherit;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
+  align-items: center;
+}
+
+.config-grid label { font-size: 14px; }
+
+.config-grid input, .config-grid select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #2a2a3e;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.process-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #333;
+}
+
+.process-item button {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4ecdc4;
+  color: #1a1a2e;
+  cursor: pointer;
+}
