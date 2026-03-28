@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "Bash(npm test:*)",
+      "Bash(python3:*)",
+      "Bash(npm rebuild:*)",
+      "Bash(python:*)",
+      "Read(//c/Program Files \\(x86\\)/Microsoft Visual Studio//**)",
+      "Read(//c/Program Files/**)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(node_modules/.bin/electron-rebuild:*)"
+    ]
+  }
+}

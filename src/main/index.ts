@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "path";
 import { DataStore } from "./data-store";
 import { ConfigStore } from "./config-store";
@@ -228,6 +228,7 @@ function openDashboard(): void {
 }
 
 app.whenReady().then(() => {
+  Menu.setApplicationMenu(null);
   app.setLoginItemSettings({ openAtLogin: configStore.get("autoStart") });
 
   registerIpcHandlers(dataStore, configStore, refreshWatchList);

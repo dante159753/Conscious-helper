@@ -15,9 +15,12 @@ declare global {
 
 const gameListEl = document.getElementById("game-list")!;
 const dropZone = document.getElementById("drop-zone")!;
-const processPicker = document.getElementById("process-picker")!;
+const processPickerOverlay = document.getElementById("process-picker-overlay")!;
 const processListEl = document.getElementById("process-list")!;
+const processSearch = document.getElementById("process-search") as HTMLInputElement;
 const manualForm = document.getElementById("manual-form")!;
+
+let allProcesses: string[] = [];;
 
 // --- Game list rendering ---
 
@@ -82,11 +85,11 @@ dropZone.addEventListener("drop", async (e) => {
 
 // --- Running process picker ---
 
-document.getElementById("btn-from-running")!.addEventListener("click", async () => {
-  processPicker.style.display = "block";
-  const processes = await window.electronAPI.getRunningProcesses();
-  const unique = [...new Set(processes)].sort();
-  processListEl.innerHTML = unique
+function renderProcessList(filter: string): void {
+  const filtered = allProcesses.filter((p) =>
+    p.toLowerCase().includes(filter.toLowerCase())
+  );
+  processListEl.innerHTML = filtered
     .map((p) => `<div class="process-item"><span>${p}</span><button data-process="${p}">添加</button></div>`)
     .join("");
 
@@ -95,13 +98,36 @@ document.getElementById("btn-from-running")!.addEventListener("click", async () 
       const processName = (btn as HTMLElement).dataset.process!;
       const gameName = processName.replace(/\.exe$/i, "");
       await window.electronAPI.addGame(gameName, processName, null);
+      closeProcessPicker();
       renderGameList();
     });
   });
+}
+
+function closeProcessPicker(): void {
+  processPickerOverlay.style.display = "none";
+  processSearch.value = "";
+  allProcesses = [];
+}
+
+document.getElementById("btn-from-running")!.addEventListener("click", async () => {
+  processPickerOverlay.style.display = "flex";
+  processSearch.value = "";
+  processListEl.innerHTML = "<div style='padding:16px;color:#888;text-align:center'>加载中...</div>";
+  processSearch.focus();
+
+  const processes = await window.electronAPI.getRunningProcesses();
+  allProcesses = [...new Set(processes)].sort();
+  renderProcessList("");
 });
 
-document.getElementById("btn-close-picker")!.addEventListener("click", () => {
-  processPicker.style.display = "none";
+processSearch.addEventListener("input", () => renderProcessList(processSearch.value));
+
+document.getElementById("btn-close-picker")!.addEventListener("click", closeProcessPicker);
+
+// Click overlay backdrop to close
+processPickerOverlay.addEventListener("click", (e) => {
+  if (e.target === processPickerOverlay) closeProcessPicker();
 });
 
 // --- Manual add ---

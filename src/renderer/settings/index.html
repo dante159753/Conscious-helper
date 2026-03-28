@@ -20,11 +20,16 @@
         <button id="btn-manual-add">手动添加</button>
       </div>
 
-      <!-- Running process picker (hidden by default) -->
-      <div id="process-picker" style="display:none">
-        <h3>选择游戏进程</h3>
-        <div id="process-list"></div>
-        <button id="btn-close-picker" class="btn-secondary">关闭</button>
+      <!-- Running process picker modal (hidden by default) -->
+      <div id="process-picker-overlay" style="display:none">
+        <div id="process-picker-modal">
+          <div id="process-picker-header">
+            <h3>选择游戏进程</h3>
+            <button id="btn-close-picker">✕</button>
+          </div>
+          <input type="text" id="process-search" placeholder="输入进程名筛选..." autocomplete="off" />
+          <div id="process-list"></div>
+        </div>
       </div>
 
       <!-- Manual add form (hidden by default) -->
